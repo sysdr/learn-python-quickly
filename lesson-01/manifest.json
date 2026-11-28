@@ -1,0 +1,26 @@
+{
+  "lesson": 1,
+  "title": "Day 1: Your First Script: Running Python and Printing Results",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "Pocket Ledger",
+    "2026-03-14  lunch        #food        12.50"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "format_expense returns the line '2026-03-14  lunch        #food        12.50' for the hard-coded lunch expense: description padded to 12, category to 8, amount right-aligned in 8.", "test": "test_format_expense_builds_aligned_line"},
+    {"id": "c2", "text": "The .2f format spec always shows two decimals and rounds: 3 prints as 3.00 and 9.999 prints as 10.00.", "test": "test_amount_always_has_two_decimals"},
+    {"id": "c3", "text": "A format width is a minimum, so a description longer than 12 characters is printed in full, not cut off.", "test": "test_long_description_is_not_cut"},
+    {"id": "c4", "text": "main() prints exactly two lines: the 'Pocket Ledger' header and the formatted expense line.", "test": "test_main_prints_header_and_expense_line"},
+    {"id": "c5", "text": "Because of the __name__ guard, importing main does not run main() and prints nothing.", "test": "test_importing_main_prints_nothing"}
+  ],
+  "diagrams": ["two-callers"]
+}
