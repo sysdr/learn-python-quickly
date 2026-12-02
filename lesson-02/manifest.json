@@ -1,0 +1,44 @@
+{
+  "lesson": 2,
+  "title": "Day 2: Numbers That Handle Money: int, float and Decimal",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "Pocket Ledger",
+    "2026-03-14  lunch        #food        12.50",
+    "2026-03-14  sticker      #gifts        0.10",
+    "2026-03-14  stamp        #post         0.20",
+    "TOTAL                                 12.80",
+    "float   0.1 + 0.2 = 0.30000000000000004",
+    "Decimal 0.1 + 0.2 = 0.30"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "With floats, 0.1 + 0.2 is 0.30000000000000004, not 0.3, while to_amount('0.1') + to_amount('0.2') is exactly Decimal('0.30').", "test": "test_float_point_one_plus_point_two_is_not_point_three"},
+    {"id": "c2", "text": "Adding float 0.1 to a running total ten times gives 0.9999999999999999, not 1.0; adding ten to_amount('0.1') values gives Decimal('1.00').", "test": "test_ten_dimes_make_a_dollar_only_with_decimal"},
+    {"id": "c3", "text": "round(2.675, 2) and f'{2.675:.2f}' both give 2.67 because the float is stored just below 2.675; to_amount('2.675') gives 2.68.", "test": "test_float_rounds_two_point_six_seven_five_down"},
+    {"id": "c4", "text": "Decimal(0.1) copies the float's error exactly (0.1000000000000000055511151231257827021181583404541015625), so it is not equal to Decimal('0.1').", "test": "test_decimal_from_float_keeps_the_float_error"},
+    {"id": "c5", "text": "to_amount quantizes to two places: '12.5' becomes Decimal('12.50') and prints as 12.50, and '3' prints as 3.00.", "test": "test_to_amount_pads_to_cents"},
+    {"id": "c6", "text": "Decimal('12.5') == Decimal('12.50') is True, but the two print differently.", "test": "test_equal_decimals_can_print_differently"},
+    {"id": "c7", "text": "to_amount rounds halves up: '2.665' becomes 2.67, '0.005' becomes 0.01 and '12.499' becomes 12.50.", "test": "test_to_amount_rounds_half_up"},
+    {"id": "c8", "text": "quantize without a rounding argument uses ROUND_HALF_EVEN: 2.665 becomes 2.66 and 2.675 becomes 2.68.", "test": "test_default_quantize_rounds_half_to_even"},
+    {"id": "c9", "text": "Decimal strips surrounding spaces, so to_amount('  12.5 ') is Decimal('12.50').", "test": "test_to_amount_ignores_surrounding_spaces"},
+    {"id": "c10", "text": "to_amount raises ValueError for 'NaN', 'Infinity' and '-inf', which Decimal itself accepts.", "test": "test_to_amount_rejects_nan_and_infinity"},
+    {"id": "c11", "text": "to_amount('twelve') raises decimal.InvalidOperation.", "test": "test_to_amount_rejects_words"},
+    {"id": "c12", "text": "Adding a float to a Decimal raises TypeError, while arithmetic with an int works: to_amount('1.10') + 2 is 3.10 and to_amount('2.50') * 3 is 7.50.", "test": "test_decimal_refuses_float_but_accepts_int"},
+    {"id": "c13", "text": "math.isclose(0.1 + 0.2, 0.3) is True, so floats should be compared with a tolerance.", "test": "test_float_compares_with_a_tolerance"},
+    {"id": "c14", "text": "format_total puts TOTAL on a line as wide as an expense line (43 characters), so the total amount sits in the amount column.", "test": "test_format_total_lines_up_with_amounts"},
+    {"id": "c15", "text": "format_expense formats a Decimal amount with .2f exactly like the Day 1 float: the lunch line is unchanged.", "test": "test_format_expense_builds_aligned_line"},
+    {"id": "c16", "text": "main() prints the header, three expense lines, a TOTAL of 12.80 and the float versus Decimal comparison of 0.1 + 0.2.", "test": "test_main_prints_ledger_and_comparison"},
+    {"id": "c17", "text": "Importing main still prints nothing because of the __name__ guard.", "test": "test_importing_main_prints_nothing"},
+    {"id": "c18", "text": "Converting a float to whole cents loses a cent: 4.35 * 100 is 434.99999999999994 and int() cuts it to 434, while int(to_amount('4.35') * 100) is 435.", "test": "test_float_to_whole_cents_loses_a_cent"}
+  ],
+  "diagrams": ["two-paths"]
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440" font-family="Helvetica, Arial, sans-serif">
+  <title>One typed amount, two ways to store it</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="440" fill="#ffffff"/>
+
+  <text x="420" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">One typed amount, two ways to store it</text>
+
+  <!-- float lane -->
+  <text x="30" y="80" font-size="13" font-weight="bold" fill="#dc2626">float: base 2, 53 binary digits</text>
+  <rect x="30" y="96" width="140" height="70" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="100" y="126" text-anchor="middle" font-size="14" fill="#0f172a">"0.1"</text>
+  <text x="100" y="146" text-anchor="middle" font-size="11" fill="#334155">typed text</text>
+
+  <rect x="290" y="96" width="250" height="70" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="415" y="122" text-anchor="middle" font-size="13" fill="#0f172a">0.1000000000000000055511…</text>
+  <text x="415" y="144" text-anchor="middle" font-size="11" fill="#334155">nearest binary fraction, not 0.1</text>
+
+  <rect x="650" y="96" width="160" height="70" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="730" y="122" text-anchor="middle" font-size="12" fill="#0f172a">0.30000000000000004</text>
+  <text x="730" y="144" text-anchor="middle" font-size="11" fill="#334155">tiny errors add up</text>
+
+  <path d="M170,131 L286,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="228" y="121" text-anchor="middle" font-size="11" fill="#475569">stored as float</text>
+  <path d="M540,131 L646,131" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="593" y="121" text-anchor="middle" font-size="11" fill="#475569">+ 0.2</text>
+
+  <!-- Decimal lane -->
+  <text x="30" y="250" font-size="13" font-weight="bold" fill="#16a34a">Decimal: base 10, exact, rounded to cents by to_amount()</text>
+  <rect x="30" y="266" width="140" height="70" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="100" y="296" text-anchor="middle" font-size="14" fill="#0f172a">"0.1"</text>
+  <text x="100" y="316" text-anchor="middle" font-size="11" fill="#334155">typed text</text>
+
+  <rect x="290" y="266" width="250" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="415" y="292" text-anchor="middle" font-size="13" fill="#0f172a">Decimal("0.10")</text>
+  <text x="415" y="314" text-anchor="middle" font-size="11" fill="#334155">exactly one tenth, two decimal places</text>
+
+  <rect x="650" y="266" width="160" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="730" y="292" text-anchor="middle" font-size="13" fill="#0f172a">Decimal("0.30")</text>
+  <text x="730" y="314" text-anchor="middle" font-size="11" fill="#334155">exact, in cents</text>
+
+  <path d="M170,301 L286,301" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="228" y="291" text-anchor="middle" font-size="11" fill="#475569">to_amount()</text>
+  <text x="228" y="323" text-anchor="middle" font-size="10" fill="#475569">Decimal(text),</text>
+  <text x="228" y="337" text-anchor="middle" font-size="10" fill="#475569">then quantize</text>
+  <path d="M540,301 L646,301" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="593" y="291" text-anchor="middle" font-size="11" fill="#475569">+ 0.20</text>
+
+  <text x="420" y="410" text-anchor="middle" font-size="12" fill="#475569">Start from text, never from a float: Decimal(0.1) copies the float's error.</text>
+</svg>
