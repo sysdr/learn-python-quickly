@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="510" viewBox="0 0 860 510" font-family="Helvetica, Arial, sans-serif">
+  <title>How parse_line takes a typed line apart</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="510" fill="#ffffff"/>
+
+  <text x="430" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">How parse_line() takes a typed line apart</text>
+
+  <!-- typed line -->
+  <rect x="200" y="50" width="460" height="40" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="430" y="76" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"  12.5  lunch with Sam  #Food \n"</text>
+  <text x="680" y="76" font-size="11" fill="#334155">typed line</text>
+
+  <path d="M430,90 L430,120" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="442" y="110" font-size="11" fill="#475569">line.split(): any run of whitespace separates, ends are ignored</text>
+
+  <!-- index labels -->
+  <text x="170" y="142" text-anchor="middle" font-size="11" fill="#2563eb">[0]</text>
+  <text x="315" y="142" text-anchor="middle" font-size="11" fill="#2563eb">[1]</text>
+  <text x="435" y="142" text-anchor="middle" font-size="11" fill="#2563eb">[2]</text>
+  <text x="545" y="142" text-anchor="middle" font-size="11" fill="#2563eb">[3]</text>
+  <text x="695" y="142" text-anchor="middle" font-size="11" fill="#2563eb">[4], also [-1]</text>
+
+  <!-- words -->
+  <rect x="120" y="150" width="100" height="40" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="170" y="175" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"12.5"</text>
+  <rect x="260" y="150" width="110" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="315" y="175" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"lunch"</text>
+  <rect x="390" y="150" width="90" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="435" y="175" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"with"</text>
+  <rect x="500" y="150" width="90" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="545" y="175" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"Sam"</text>
+  <rect x="640" y="150" width="110" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="695" y="175" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"#Food"</text>
+
+  <!-- group brackets -->
+  <path d="M120,200 L120,206 L220,206 L220,200" fill="none" stroke="#ca8a04" stroke-width="1.6"/>
+  <path d="M260,200 L260,206 L590,206 L590,200" fill="none" stroke="#4f46e5" stroke-width="1.6"/>
+  <path d="M640,200 L640,206 L750,206 L750,200" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+
+  <path d="M170,206 L170,244" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M425,206 L425,244" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M695,206 L695,244" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="180" y="230" font-size="11" fill="#475569">first word</text>
+  <text x="435" y="230" font-size="11" fill="#475569">the words between</text>
+  <text x="705" y="230" font-size="11" fill="#475569">last word</text>
+
+  <!-- operations -->
+  <rect x="50" y="248" width="240" height="62" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="170" y="274" text-anchor="middle" font-size="13" font-family="Courier New, monospace" fill="#0f172a">to_amount(words[0])</text>
+  <text x="170" y="296" text-anchor="middle" font-size="11" fill="#334155">Decimal, rounded to cents</text>
+
+  <rect x="310" y="248" width="230" height="62" rx="8" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="425" y="274" text-anchor="middle" font-size="13" font-family="Courier New, monospace" fill="#0f172a">" ".join(words[1:])</text>
+  <text x="425" y="296" text-anchor="middle" font-size="11" fill="#334155">glued back with single spaces</text>
+
+  <rect x="560" y="248" width="270" height="62" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="695" y="272" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#0f172a">if words[-1].startswith("#"):</text>
+  <text x="695" y="294" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#0f172a">words[-1][1:].lower()</text>
+
+  <path d="M170,310 L170,344" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M425,310 L425,344" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M695,310 L695,344" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- results -->
+  <rect x="80" y="348" width="180" height="40" rx="6" fill="#ffffff" stroke="#ca8a04"/>
+  <text x="170" y="373" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">Decimal("12.50")</text>
+  <rect x="320" y="348" width="210" height="40" rx="6" fill="#ffffff" stroke="#4f46e5"/>
+  <text x="425" y="373" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"lunch with Sam"</text>
+  <rect x="625" y="348" width="140" height="40" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="695" y="373" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">"food"</text>
+
+  <path d="M170,388 L170,420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M425,388 L425,420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M695,388 L695,420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- tuple -->
+  <rect x="60" y="424" width="740" height="44" rx="8" fill="#f1f5f9" stroke="#0f172a"/>
+  <text x="430" y="451" text-anchor="middle" font-size="14" font-family="Courier New, monospace" fill="#0f172a">return (Decimal("12.50"), "lunch with Sam", "food")</text>
+
+  <text x="430" y="494" text-anchor="middle" font-size="12" fill="#475569">No "#" on the last word: the category is "" and every word after the amount is the description.</text>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "lesson": 3,
+  "title": "Day 3: Working with Text: Parsing an Expense Line",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "Pocket Ledger",
+    "2026-03-14  lunch        #food        12.50",
+    "2026-03-14  bus to work  #travel       3.20",
+    "2026-03-14  pencils #2   #office       1.50",
+    "TOTAL                                 17.20"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c1", "text": "parse_line('12.50 lunch #food') returns (Decimal('12.50'), 'lunch', 'food').", "test": "test_parse_line_splits_amount_note_and_tag"},
+    {"id": "c2", "text": "parse_line returns a plain tuple of three values that can be unpacked into amount, description and category, and the amount comes from to_amount, so '12.5' becomes 12.50.", "test": "test_parse_line_returns_a_tuple_you_can_unpack"},
+    {"id": "c3", "text": "Because split() with no argument splits on any run of whitespace and ignores it at both ends, '  3.2   bus to   work\\t#travel \\n' parses to (Decimal('3.20'), 'bus to work', 'travel'), with the description rejoined using single spaces.", "test": "test_parse_line_ignores_extra_whitespace"},
+    {"id": "c4", "text": "split(' ') keeps an empty string for every extra space: '12.50  lunch'.split(' ') is ['12.50', '', 'lunch'], while a blank line splits to [].", "test": "test_split_with_a_separator_keeps_empty_strings"},
+    {"id": "c5", "text": "parse_line lowercases the category ('#Food' and '#FOOD' both become 'food') but keeps the description's case.", "test": "test_parse_line_lowercases_only_the_category"},
+    {"id": "c6", "text": "Only the last word can be the category, so '1.5 pencils #2 #office' gives the description 'pencils #2' and the category 'office'.", "test": "test_only_the_last_word_can_be_the_category"},
+    {"id": "c7", "text": "Without a tag as the last word the category is the empty string: '4 coffee' gives 'coffee' and '', and '5 #1 fan mug' keeps '#1 fan mug' as the description.", "test": "test_parse_line_without_a_tag_gives_an_empty_category"},
+    {"id": "c8", "text": "An amount followed only by a tag, '4 #coffee', gives an empty description.", "test": "test_parse_line_with_only_a_tag_gives_an_empty_description"},
+    {"id": "c9", "text": "parse_line raises ValueError for an empty or whitespace-only line.", "test": "test_parse_line_rejects_a_blank_line"},
+    {"id": "c10", "text": "The amount must come first: parse_line('lunch 12.50 #food') raises decimal.InvalidOperation from to_amount.", "test": "test_parse_line_needs_the_amount_first"},
+    {"id": "c12", "text": "Indexing past the end raises IndexError, but slicing never does: '#'[1:] is ''.", "test": "test_slices_never_raise_but_indexes_do"},
+    {"id": "c13", "text": "''.startswith('#') is False instead of an error.", "test": "test_startswith_is_safe_on_an_empty_string"},
+    {"id": "c16", "text": "main() parses three typed lines and prints the header, three aligned expense lines and a TOTAL of 17.20.", "test": "test_main_prints_parsed_ledger"},
+    {"id": "c17", "text": "Importing main still prints nothing because of the __name__ guard.", "test": "test_importing_main_prints_nothing"}
+  ],
+  "diagrams": ["line-anatomy"]
+}
